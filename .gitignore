@@ -33,3 +33,6 @@ samconfig.toml
 # Generated at build time (Vercel prebuild) — do not commit
 frontend/src/assets/wedding-photos/optimized/
 frontend/src/assets/.optimized/
+
+# AWS 데이터 백업 (하객 개인정보 포함) — do not commit
+/backup/

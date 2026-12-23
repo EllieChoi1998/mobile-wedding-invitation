@@ -21,11 +21,7 @@
         </div>
 
         <div class="guestbook-modal__body">
-          <p v-if="loading" class="guestbook-modal__placeholder">{{ t.guestbook.loading }}</p>
-          <p v-else-if="loadError" class="guestbook-modal__placeholder guestbook-modal__placeholder--error">
-            {{ loadError }}
-          </p>
-          <p v-else-if="messages.length === 0" class="guestbook-modal__placeholder">
+          <p v-if="messages.length === 0" class="guestbook-modal__placeholder">
             {{ t.guestbook.emptyModal }}
           </p>
 
@@ -70,8 +66,6 @@ import SectionHeader from './SectionHeader.vue'
 const props = defineProps({
   open: { type: Boolean, default: false },
   messages: { type: Array, default: () => [] },
-  loading: { type: Boolean, default: false },
-  loadError: { type: String, default: '' },
 })
 
 const emit = defineEmits(['close'])
@@ -94,16 +88,6 @@ watch(
     scheduleMeasure()
   },
   { immediate: true },
-)
-
-watch(
-  () => [props.messages, props.loading],
-  () => {
-    if (props.open && !props.loading) {
-      scheduleMeasure()
-    }
-  },
-  { deep: true },
 )
 
 onUnmounted(() => {
@@ -265,10 +249,6 @@ function formatDate(iso) {
   font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--color-text-muted);
-}
-
-.guestbook-modal__placeholder--error {
-  color: #c0392b;
 }
 
 .guestbook-modal__list {
